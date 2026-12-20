@@ -1,0 +1,71 @@
+/* ==========================================================
+   style.css  -  CSS METHOD 1: EXTERNAL CSS
+   (linked from profile-styled.html with <link rel="stylesheet">)
+
+   COLOR PALETTE (5 colors only, all purple / lavender shades):
+     #2e1f47  deep purple   - main text
+     #f1e9fb  pale lavender - page background + paragraph box
+     #faf6ff  soft white    - profile card background
+     #6b3fa0  medium purple - headings, name, link
+     #c6aee6  light purple  - borders, highlight
+   ========================================================== */
+
+
+/* ---------- ELEMENT SELECTOR #1: body ---------- */
+body {
+	font-family: Arial, sans-serif;
+	color: #2e1f47;
+	margin: 0;
+	padding: 40px 20px;
+}
+
+/* ---------- ELEMENT SELECTOR #2: p ---------- */
+p {
+	font-size: 18px;
+}
+
+/* ---------- ID SELECTOR: the section wrapping the whole profile ---------- */
+#intro {
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 30px;
+	background-color: #faf6ff;
+	border: 2px solid #c6aee6;
+	border-radius: 14px;
+}
+
+/* ---------- GROUP SELECTOR: heading and name share one color ---------- */
+h1, strong {
+	color: #6b3fa0;
+}
+
+/* ---------- DESCENDANT SELECTOR: only paragraphs inside #intro ---------- */
+#intro p {
+	line-height: 1.7;
+	text-align: justify;
+}
+
+/* ---------- CLASS SELECTOR: the about paragraph ---------- */
+.about {
+	background-color: #f1e9fb;
+	padding: 20px;
+	border-radius: 10px;
+}
+
+/* ---------- CLASS SELECTOR: the favorite-website link ---------- */
+.fav-link {
+	display: inline-block;
+	margin-top: 20px;
+	padding: 8px 14px;
+	color: #6b3fa0;
+	font-size: 16px;
+	text-decoration: none;
+	border: 2px solid #c6aee6;
+	border-radius: 10px;
+}
+
+/* ---------- PSEUDO-CLASS SELECTOR: when the mouse is over the link ---------- */
+.fav-link:hover {
+	background-color: #6b3fa0;
+	color: #faf6ff;
+}

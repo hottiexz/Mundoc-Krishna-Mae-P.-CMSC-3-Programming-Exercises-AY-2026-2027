@@ -1,0 +1,293 @@
+/* ==========================================================
+   style.css  -  CSS METHOD 1: EXTERNAL CSS
+   (linked from profile-styled.html with <link rel="stylesheet">)
+
+   COLOR PALETTE (5 colors only, all purple / lavender shades):
+     #2e1f47  deep purple   - main text
+     #f1e9fb  pale lavender - page background + paragraph box
+     #faf6ff  soft white    - profile card background
+     #6b3fa0  medium purple - headings, name, link
+     #c6aee6  light purple  - borders, highlight
+
+   LAB #7 ADDITIONS: navigation, interests list, links section,
+   pseudo-classes, pseudo-elements and attribute selectors.
+   ========================================================== */
+
+
+/* ---------- ELEMENT SELECTOR #1: body ---------- */
+body {
+	font-family: Arial, sans-serif;
+	color: #2e1f47;
+	margin: 0;
+	padding: 40px 20px;
+}
+
+/* ---------- ELEMENT SELECTOR #2: p ---------- */
+p {
+	font-size: 18px;
+}
+
+/* ---------- ID SELECTOR: the section wrapping the whole profile ---------- */
+#intro {
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 30px;
+	background-color: #faf6ff;
+	border: 2px solid #c6aee6;
+	border-radius: 14px;
+}
+
+/* ---------- GROUP SELECTOR: heading and name share one color ---------- */
+h1, strong {
+	color: #6b3fa0;
+}
+
+/* ---------- DESCENDANT SELECTOR: only paragraphs inside #intro ---------- */
+#intro p {
+	line-height: 1.7;
+	text-align: justify;
+}
+
+/* ---------- CLASS SELECTOR: the about paragraph ---------- */
+.about {
+	background-color: #f1e9fb;
+	padding: 20px;
+	border-radius: 10px;
+}
+
+/* ---------- CLASS SELECTOR: the favorite-website link ---------- */
+.fav-link {
+	display: inline-block;
+	margin-top: 20px;
+	padding: 8px 14px;
+	color: #6b3fa0;
+	font-size: 16px;
+	text-decoration: none;
+	border: 2px solid #c6aee6;
+	border-radius: 10px;
+}
+
+/* ---------- PSEUDO-CLASS SELECTOR: when the mouse is over the link ---------- */
+.fav-link:hover {
+	background-color: #6b3fa0;
+	color: #faf6ff;
+}
+
+
+/* ==========================================================
+   LAB 7 ADDITIONS
+   ========================================================== */
+
+/* ---------- HEADER BANNER: outlined title ---------- */
+#intro h1 {
+	margin: 0 0 24px;
+	padding: 18px 20px;
+	background-color: #f1e9fb;
+	border: 4px double #6b3fa0;
+	border-radius: 14px;
+	letter-spacing: 1px;
+	/* the shadows in every direction make a light outline around the letters */
+	text-shadow: -2px -2px 0 #faf6ff, 2px -2px 0 #faf6ff,
+	             -2px 2px 0 #faf6ff, 2px 2px 0 #faf6ff,
+	             4px 4px 0 #c6aee6;
+}
+
+/* ---------- NAVIGATION: jump links to each section ---------- */
+nav {
+	text-align: center;
+	margin-bottom: 24px;
+}
+
+nav a {
+	display: inline-block;
+	margin: 0 5px;
+	padding: 6px 14px;
+	color: #6b3fa0;
+	font-size: 15px;
+	text-decoration: none;
+	border: 2px solid #c6aee6;
+	border-radius: 20px;
+}
+
+/* PSEUDO-CLASSES: hover and keyboard focus give the same feedback */
+nav a:hover,
+nav a:focus {
+	background-color: #6b3fa0;
+	color: #faf6ff;
+	outline: none;
+}
+
+/* PSEUDO-CLASS :active - while the link is being pressed */
+nav a:active {
+	background-color: #2e1f47;
+}
+
+/* ---------- SECTIONS: About, Interests, Links ---------- */
+/* every section has the same border, padding and spacing, so all three look
+   alike and the page does not jump when one gets highlighted */
+#intro section {
+	margin-bottom: 20px;
+	padding: 16px;
+	border: 2px solid #faf6ff;
+	border-radius: 10px;
+	/* leaves a little space above the section when a nav link scrolls to it */
+	scroll-margin-top: 30px;
+}
+
+#intro h2 {
+	margin: 0 0 14px;
+	padding-bottom: 6px;
+	color: #6b3fa0;
+	font-size: 22px;
+	border-bottom: 2px solid #c6aee6;
+}
+
+/* ---------- INTEREST CARDS: one card per group, purple title bar on top ---------- */
+.card {
+	margin-bottom: 16px;
+	background-color: #faf6ff;
+	border: 2px solid #c6aee6;
+	border-radius: 10px;
+}
+
+.card:last-child {
+	margin-bottom: 0;
+}
+
+#intro h3 {
+	margin: 0;
+	padding: 8px 16px;
+	color: #faf6ff;
+	font-size: 18px;
+	background-color: #6b3fa0;
+	border-radius: 7px 7px 0 0;
+}
+
+/* PSEUDO-CLASS :target - the section whose id matches the clicked link's
+   href (About, Interests or Links) is highlighted */
+#intro section:target {
+	background-color: #f1e9fb;
+	border: 2px solid #6b3fa0;
+}
+
+#intro section:target .about {
+	background-color: #faf6ff;
+}
+
+/* ---------- ABOUT PARAGRAPH ---------- */
+.about {
+	margin: 0;
+}
+
+/* PSEUDO-ELEMENT ::first-letter - drop cap on the about paragraph */
+.about::first-letter {
+	font-size: 26px;
+	line-height: 1;
+	font-weight: bold;
+	color: #6b3fa0;
+}
+
+/* PSEUDO-ELEMENT ::selection - selected text matches the theme */
+::selection {
+	background-color: #6b3fa0;
+	color: #faf6ff;
+}
+
+/* ---------- INTERESTS: star bullets, side by side in one centered line
+   (they only wrap to the next line if the screen is too narrow) ---------- */
+#intro ul {
+	margin: 0;
+	padding: 16px 8px 6px;
+	list-style: none;
+	text-align: center;
+}
+
+#intro li {
+	display: inline-block;
+	margin: 0 4px 10px;
+	padding: 5px 10px;
+	font-size: 15px;
+	background-color: #f1e9fb;
+	border: 2px solid #c6aee6;
+	border-radius: 6px;
+}
+
+.star {
+	color: #6b3fa0;
+}
+
+/* ---------- LINKS: button, then an arrow and its description beside it ---------- */
+.link-item {
+	margin-bottom: 14px;
+}
+
+.link-item:last-child {
+	margin-bottom: 0;
+}
+
+.link-item span {
+	margin-left: 10px;
+	font-size: 16px;
+}
+
+.link-item a {
+	min-width: 110px;
+	text-align: center;
+}
+
+/* ---------- BUTTON LOOK: shared by the Links section and the bottom buttons ---------- */
+.links a,
+.actions a {
+	display: inline-block;
+	margin: 0 6px;
+	padding: 8px 16px;
+	color: #6b3fa0;
+	font-size: 16px;
+	font-weight: bold;
+	text-decoration: none;
+	border: 2px solid #c6aee6;
+	border-radius: 10px;
+}
+
+.links a:first-child {
+	margin-left: 0;
+}
+
+/* ATTRIBUTE SELECTOR [href^="https"] - links that start with https
+   (outside websites) get a thick purple left bar */
+.links a[href^="https"] {
+	border-left: 6px solid #6b3fa0;
+}
+
+/* ATTRIBUTE SELECTOR [href$=".pdf"] - links that end in .pdf get a
+   light lavender background */
+.actions a[href$=".pdf"] {
+	background-color: #f1e9fb;
+}
+
+/* ATTRIBUTE SELECTOR [download] - links with the download attribute
+   get a dashed border */
+a[download] {
+	border-style: dashed;
+}
+
+/* PSEUDO-CLASS :hover - written after the attribute rules above so the
+   purple fill with light text always shows, even on the download button */
+.links a:hover,
+.actions a:hover {
+	background-color: #6b3fa0;
+	color: #faf6ff;
+}
+
+/* ---------- BOTTOM BUTTONS: sit just above the footer, centered ---------- */
+.actions {
+	margin-bottom: 14px;
+	text-align: center;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+	margin-top: 8px;
+	text-align: center;
+	font-size: 14px;
+}
